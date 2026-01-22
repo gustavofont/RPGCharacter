@@ -1,0 +1,7 @@
+services:
+  rpg-db:
+    build: ./db
+    container_name: RPG-db
+    restart: always
+    ports:
+      - "5432:5432"
