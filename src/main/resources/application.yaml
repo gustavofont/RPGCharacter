@@ -9,7 +9,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create   # MUITO IMPORTANTE
+      ddl-auto: update   # MUITO IMPORTANTE
     show-sql: true
     properties:
       hibernate:

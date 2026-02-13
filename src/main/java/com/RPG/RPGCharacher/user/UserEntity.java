@@ -12,13 +12,16 @@ public class UserEntity {
     private Long id;
     
     @NotBlank
+    @Column(nullable = false)
     private String name;
     
     @NotBlank
     @Email
+    @Column(unique = true, nullable = false)
     private String email;
     
     @NotBlank
+    @Column(nullable = false)
     private String password;
 
     public UserEntity() {
