@@ -1,5 +1,6 @@
 package com.RPG.RPGCharacher.user;
 
+import com.RPG.RPGCharacher.exception.ResourceNotFoundException;
 import com.RPG.RPGCharacher.user.dto.*;
 import java.util.List;
 
@@ -15,7 +16,8 @@ public class UserService  implements UserServiceInterface{
 
     @Override
     public UserDTO findUserById(Long id) {
-        return userRepository.findById(id).map(user -> new UserDTO(user.getId(), user.getName(), user.getEmail())).orElse(null);
+        UserEntity user = userRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("User not found"));
+        return new UserDTO(user.getId(), user.getName(), user.getEmail());
     }
 
     public List<UserDTO> getAllUsers() {
